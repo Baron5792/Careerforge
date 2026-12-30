@@ -7,6 +7,5 @@ export const PostService = async(data: any, route: string, action: string) => {
         headers: isFormData ? {} : { 'Content-Type': 'application/json' },
         body: isFormData ? data : JSON.stringify(data),
     })
-
     return await response.json();
 }

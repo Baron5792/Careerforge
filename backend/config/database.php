@@ -1,9 +1,11 @@
 <?php
+    require __DIR__ . "/./env.php";
+    require __DIR__ . "/../utils/cors.php";
     class Database {
-        private string $db_name;
-        private string $db_user;
-        private string $password;
         private string $db_host;
+        private string $db_user;
+        private string $password;   
+        private string $db_name;
 
         public function __construct()
         {
@@ -17,13 +19,15 @@
         {
             $connection = new mysqli(
                 $this->db_host,
-                $this->db_name,
+                $this->db_user,
                 $this->password,
                 $this->db_name
             );
             $connection->set_charset('utf8mb4');
 
-            session_start();
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
             return $connection;
         }
     }

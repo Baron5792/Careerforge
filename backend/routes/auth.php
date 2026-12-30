@@ -1,4 +1,5 @@
 <?php
+    require __DIR__ . "/../config/database.php";
     require __DIR__ . "/../helper/Constants.php";
     require __DIR__ . "/../controller/Auth_controller.php";
 
@@ -6,9 +7,9 @@
     $action = $_GET['action'] ?? '';
 
     switch ($action) {
-        case 'login':
+        case 'register':
             if($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $auth->Login();
+                $auth->Register();
             }
             break;
 

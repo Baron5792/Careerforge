@@ -14,15 +14,16 @@ export const Register = () => {
   const [input, setInput] = useState({
     name: '',
     email: '',
-    password: ''
+    password: '',
+    terms: false
   });
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
 
     setInput(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }))
   }
 
@@ -33,12 +34,16 @@ export const Register = () => {
     const toasterId = toast.loading('Processing...', {  id: 'loading' });
 
     if (!input.name || !input.email || !input.password) {
-      toast.error("All fields are required to proceed.", { id: toasterId });
+      toast.error("All fields are required to proceed.", { id: toasterId, description: 'Please try again later.' });
+      return;
+    }
+
+    if (!input.terms) {
+      toast.error("Please agree to the Terms of Service and Privacy Policy to continue.", { id: toasterId });
       return;
     }
 
     try { 
-      setLoading(true);
       const request = await PostService(input, 'auth', 'register');
       if (!request.success) {
         toast.error(request.message || "Something went wrong.", { description: 'Please try again later.', id: toasterId });
@@ -50,7 +55,8 @@ export const Register = () => {
     }
 
     catch (e) {
-      toast.error("Something went wrong. Please try again later.", { id: toasterId });
+      // toast.error("Something went wrong. Please try again later.", { id: toasterId });
+      console.log(e);
     }
 
     finally {
@@ -118,7 +124,7 @@ export const Register = () => {
               </div>
             </div>
             <label className="agree">
-              <input type="checkbox" name="terms" /> I agree to the{" "}
+              <input type="checkbox" name="terms" checked={input.terms} onChange={handleInput} /> I agree to the{" "}
               <Link target="_blank" to="/terms">
                 Terms of Service
               </Link>
