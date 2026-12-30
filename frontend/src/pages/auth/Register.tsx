@@ -46,17 +46,16 @@ export const Register = () => {
     try { 
       const request = await PostService(input, 'auth', 'register');
       if (!request.success) {
-        toast.error(request.message || "Something went wrong.", { description: 'Please try again later.', id: toasterId });
+        toast.error(request.message || "Something went wrong.", { id: toasterId });
         return;
       }
 
-      toast.success("Registration successful.", { description: "Please log in.", id: toasterId });
+      toast.success(request.message || "Registration successful.", { id: toasterId });
       navigate('/auth/login');
     }
 
     catch (e) {
-      // toast.error("Something went wrong. Please try again later.", { id: toasterId });
-      console.log(e);
+      toast.error("Something went wrong. Please try again later.", { id: toasterId });
     }
 
     finally {

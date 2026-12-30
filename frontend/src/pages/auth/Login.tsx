@@ -3,10 +3,57 @@ import { site } from "../../config/environment";
 import { usePageMeta } from "../../components/usePageMeta";
 import { Photo } from "../../components/Photo";
 import { KeyRound } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { toast } from "sonner";
+import { PostService } from "../../services/PostService";
 
 export const Login = () => {
   usePageMeta("Sign in", "Enter your email and password to continue.");
+  const navigate = useNavigate();
+
+  const [input, setInput] = useState({
+    email: '',
+    password: ''
+  });
+
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setInput(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const [loading, setLoading] = useState(false);
+  const toasterId = toast.loading('Processing...', { id: 'loading' });
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!input.email || !input.password) {
+      toast.error("All fields are required to proceed.", { id: toasterId });
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const request = await PostService(input, 'auth', 'login');
+      if (!request.success) {
+        toast.error(request.message || "Something went wrong", { id: toasterId });
+        return;
+      }
+
+      navigate('/user/dashboard');
+    }
+
+    catch (e) {
+      toast.error("Something went wrong. Please try again later.", { id: toasterId });
+    }
+
+    finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div className="container-x auth-pair">
       <aside>
@@ -29,7 +76,7 @@ export const Login = () => {
           </span>
           <h1>Sign in</h1>
           <p>Enter your email and password to continue.</p>
-          <form method="dialog" noValidate>
+          <form onSubmit={handleSubmit}>
             <div className="field">
               <label htmlFor="email">Email address</label>
               <div className="position-relative">
@@ -38,7 +85,8 @@ export const Login = () => {
                   id="email"
                   name="email"
                   type="email"
-                  autoComplete="email"
+                  value={input.email}
+                  onChange={handleInput}
                 />
               </div>
             </div>
@@ -50,13 +98,14 @@ export const Login = () => {
                   id="password"
                   name="password"
                   type="password"
-                  autoComplete="current-password"
+                  value={input.password}
+                  onChange={handleInput}
                 />
               </div>
             </div>
             <Link to="/auth/forgot-password">Forgot password?</Link>
-            <button type="button" className="btn primary w-100 mt-3">
-              Sign in
+            <button type="button" disabled={loading} className="btn primary w-100 mt-3">
+              { loading ? 'Logging in' : 'Sign in' }
             </button>
           </form>
           <GoogleButton />
