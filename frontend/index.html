@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="%VITE_DESCRIPTION%" />
+    <meta property="og:title" content="%VITE_APP_NAME%" />
+    <meta property="og:description" content="%VITE_DESCRIPTION%" />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/font.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>%VITE_APP_NAME% — %VITE_DESCRIPTION%</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #070708;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 22px;
+        background:
+          radial-gradient(circle, #1d1d22 0, transparent 42%), #070708;
+        color: white;
+        font: 600 22px system-ui;
+        letter-spacing: -1px;
+      }
+      #boot img {
+        box-shadow: 0 0 75px #ffffff1f;
+        border-radius: 22px;
+      }
+      #boot i {
+        width: 136px;
+        height: 2px;
+        background: #333;
+        overflow: hidden;
+      }
+      #boot i:before {
+        content: "";
+        display: block;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, white, transparent);
+        animation: boot 1.2s infinite ease-in-out;
+      }
+      @keyframes boot {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(200%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot i:before {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="Preparing page">
+        <img src="/mark.svg" width="72" height="72" alt="" /><span
+          >%VITE_APP_NAME%</span
+        ><i></i>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
