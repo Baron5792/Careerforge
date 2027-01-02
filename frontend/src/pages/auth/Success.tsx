@@ -12,7 +12,7 @@ export const Success = () => {
       <img className="status-mark" src="/mark.svg" width="52" alt="" />
       <h1>{"You’re signed in."}</h1>
       <p>{"The " + site.name + " roadmap starts with a few questions."}</p>
-      <Link className="btn primary" to="/onboarding/personal">
+      <Link className="btn btn-x primary" to="/onboarding/personal">
         Start onboarding
       </Link>
     </article>

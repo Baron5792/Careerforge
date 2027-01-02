@@ -1,53 +1,68 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
-import { Photo } from "../../components/Photo";
 export default function Paths() {
-  usePageMeta(
-    "Explore career paths",
-    "Compare the work and try a small project before choosing your direction.",
-  );
+  usePageMeta("Career paths", "Explore six career paths through practice.");
   return (
     <section className="container-x band">
-      <div className="eyebrow">Career development</div>
-      <h1>Explore career paths</h1>
-      <p className="intro">
-        Compare the work and try a small project before choosing your direction.
-      </p>
+      <div className="eyebrow">Explore</div>
+      <h1>Career paths</h1>
+      <p>Try a small project before you commit to a course.</p>
       <div className="actions">
-        <Link to="/discovery">Find a starting point →</Link>
-        <Link to="/compare">Compare paths →</Link>
+        <Link to="/discovery">Find my path →</Link>
+        <Link to="/compare">Compare careers →</Link>
       </div>
-      <div className="grid">
-        <Link className="card-x hoverable" to="/paths/data-analytics">
-          <Photo number={1} />
-          <h3>Data analytics ↗</h3>
-          <p>Find patterns and explain what changed.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/paths/product-design">
-          <Photo number={2} />
-          <h3>Product design ↗</h3>
-          <p>Make a difficult task easier for someone to complete.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/paths/project-management">
-          <Photo number={3} />
-          <h3>Project management ↗</h3>
-          <p>Bring people, deadlines and budgets together.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/paths/web-development">
-          <Photo number={4} />
-          <h3>Web development ↗</h3>
-          <p>Build accessible, responsive interfaces.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/paths/cybersecurity">
-          <Photo number={7} />
-          <h3>Cybersecurity ↗</h3>
-          <p>Help people protect information and recognise risk.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/paths/digital-marketing">
-          <Photo number={9} />
-          <h3>Digital marketing ↗</h3>
-          <p>Connect a specific audience with a product they can use.</p>
-        </Link>
+      <div className="row g-3 g-lg-4">
+        <div className="col-md-6 col-lg-4">
+          <Link className="card-x path hoverable" to="/paths/data-analytics">
+            <h3>Data analytics</h3>
+            <span className="glass g0" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Turn raw figures into clear decisions.</p>
+          </Link>
+        </div>
+        <div className="col-md-6 col-lg-4">
+          <Link className="card-x path hoverable" to="/paths/product-design">
+            <h3>Product design</h3>
+            <span className="glass g1" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Make everyday tasks easier for people.</p>
+          </Link>
+        </div>
+        <div className="col-md-6 col-lg-4">
+          <Link className="card-x path hoverable" to="/paths/web-development">
+            <h3>Web development</h3>
+            <span className="glass g2" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Build responsive, accessible websites.</p>
+          </Link>
+        </div>
+        <div className="col-md-6 col-lg-4">
+          <Link
+            className="card-x path hoverable"
+            to="/paths/project-management"
+          >
+            <h3>Project management</h3>
+            <span className="glass g3" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Bring people and deadlines together.</p>
+          </Link>
+        </div>
+        <div className="col-md-6 col-lg-4">
+          <Link className="card-x path hoverable" to="/paths/cybersecurity">
+            <h3>Cybersecurity</h3>
+            <span className="glass g4" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Help teams protect sensitive information.</p>
+          </Link>
+        </div>
+        <div className="col-md-6 col-lg-4">
+          <Link className="card-x path hoverable" to="/paths/digital-marketing">
+            <h3>Digital marketing</h3>
+            <span className="glass g5" aria-hidden="true"></span>
+            <span className="arrow">↗</span>
+            <p>Find the audience for a useful idea.</p>
+          </Link>
+        </div>
       </div>
     </section>
   );

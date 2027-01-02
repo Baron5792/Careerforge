@@ -1,4 +1,4 @@
-# CareerForge dark edition
+# CareerForge Lavender edition
 Run npm ci then npm run dev. Build with npm run build. Deploy dist at the domain root with an SPA fallback to index.html.
 
 Change VITE_APP_NAME in .env. Replace the sample contact addresses, domain, robots and sitemap before publishing. Review legal copy and illustrative quotes before launch.
@@ -9,7 +9,4 @@ Paste a public Google Web client ID in googleClientId in src/main.tsx. Register 
 
 This is UI only. Forms use method="dialog" and noValidate to avoid accidental submissions. Replace the dialog method and wire submit handlers when implementing the backend. Onboarding links only navigate. No entries persist. Dashboard metrics are examples and routes are public.
 
-## Edition updates
-The 41 routes are declared explicitly in src/App.tsx. Homepage content is in src/pages/public/Home.tsx. The supplied stylesheet lives in src/styles/primitives.css and is imported by custom.css. Use container-x for page width, card-x for content panels, nav-pill for the header and icon-tile for icon holders.
-
-Edit the initial refresh screen in index.html. Route changes use src/components/RouteLoader.tsx. The comparison, dashboard and transition examples are illustrative. Discovery uses expandable suggestions. The UI does not calculate scores or save progress.
+The 40 pages use Bootstrap 5, React Bootstrap, Lucide icons and Motion. Edit the global palette and layout in src/styles/custom.css. The hero illustration is public/ascent.png. Card artwork is a four-part sheet in public/disciplines.png. The sign-up confirmation field is named confirm. Visibility buttons only change the display. Handle password matching, account creation and consent in your backend. The HTML preloader is in index.html. The .env file contains the public brand name.

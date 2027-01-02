@@ -1,6 +1,6 @@
+import { Mail } from "lucide-react";
 import { site } from "../../config/environment";
 import { usePageMeta } from "../../components/usePageMeta";
-import { Photo } from "../../components/Photo";
 import { MailCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -12,7 +12,7 @@ export const Verify = () => {
   return (
     <div className="container-x auth-pair">
       <aside>
-        <Photo className="auth-shot" number={2} />
+        <img className="auth-shot" src="/ascent.png" alt="" />
         <div className="eyebrow">Email confirmation</div>
         <h2>Check the address you used.</h2>
         <p>
@@ -24,7 +24,7 @@ export const Verify = () => {
       </aside>
       <section className="authzone">
         <div className="card-x sheet">
-          <span className="icon-tile authicon">
+          <span className="icon-tile">
             <MailCheck />
           </span>
           <h1>Check your inbox</h1>
@@ -36,16 +36,22 @@ export const Verify = () => {
             <div className="field">
               <label htmlFor="email">Email address</label>
               <div className="position-relative">
-                <input
-                  className="input-x"
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                />
+                <span className="input-group input-x">
+                  <span className="input-group-text" aria-hidden="true">
+                    <Mail size={18} />
+                  </span>
+                  <input
+                    className="form-control"
+                    placeholder="you@example.com"
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                  />
+                </span>
               </div>
             </div>
-            <button type="button" className="btn primary w-100 mt-3">
+            <button type="button" className="btn btn-x primary w-100 mt-3">
               Resend email
             </button>
           </form>

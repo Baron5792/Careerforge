@@ -21,7 +21,7 @@ export default function Privacy() {
         </p>
         <p>{site.support}</p>
       </article>
-      <Link className="primary" to="/support">
+      <Link className="btn btn-x primary" to="/support">
         Contact us ↗
       </Link>
     </section>

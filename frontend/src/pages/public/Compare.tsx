@@ -1,26 +1,17 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 export default function Compare() {
-  usePageMeta(
-    "Compare career paths",
-    "Explore six example transitions. Your current title never limits which path you can choose.",
-  );
+  usePageMeta("Compare paths", "Compare six practice projects.");
   return (
     <section className="container-x band">
-      <div className="eyebrow">Career discovery</div>
       <h1>Compare career paths</h1>
-      <p className="intro">
-        Explore six example transitions. Your current title never limits which
-        path you can choose.
-      </p>
-      <div className="card-x tablebox">
-        <table>
+      <p>Start with a task you enjoy and see what you could build.</p>
+      <div className="card-x table-responsive">
+        <table className="table align-middle">
           <thead>
             <tr>
-              <th>Next career</th>
-              <th>Previous field</th>
-              <th>Strength</th>
-              <th>Learning goal</th>
+              <th>Path</th>
+              <th>Focus</th>
               <th>First project</th>
             </tr>
           </thead>
@@ -29,60 +20,50 @@ export default function Compare() {
               <td>
                 <Link to="/paths/data-analytics">Data analytics ↗</Link>
               </td>
-              <td>Accounting</td>
-              <td>Spotting discrepancies</td>
-              <td>Querying and cleaning data</td>
-              <td>A monthly sales report</td>
+              <td>Turn raw figures into clear decisions.</td>
+              <td>Sales report</td>
             </tr>
             <tr>
               <td>
                 <Link to="/paths/product-design">Product design ↗</Link>
               </td>
-              <td>Customer support</td>
-              <td>Understanding pain points</td>
-              <td>Prototyping and testing</td>
-              <td>A redesigned returns flow</td>
-            </tr>
-            <tr>
-              <td>
-                <Link to="/paths/project-management">Project management ↗</Link>
-              </td>
-              <td>Teaching</td>
-              <td>Organising group work</td>
-              <td>Planning dependencies</td>
-              <td>A workshop plan</td>
+              <td>Make everyday tasks easier for people.</td>
+              <td>Booking prototype</td>
             </tr>
             <tr>
               <td>
                 <Link to="/paths/web-development">Web development ↗</Link>
               </td>
-              <td>Marketing</td>
-              <td>Writing for an audience</td>
-              <td>Responsive layouts</td>
-              <td>A library catalogue</td>
+              <td>Build responsive, accessible websites.</td>
+              <td>Library catalogue</td>
+            </tr>
+            <tr>
+              <td>
+                <Link to="/paths/project-management">Project management ↗</Link>
+              </td>
+              <td>Bring people and deadlines together.</td>
+              <td>Workshop plan</td>
             </tr>
             <tr>
               <td>
                 <Link to="/paths/cybersecurity">Cybersecurity ↗</Link>
               </td>
-              <td>Administration</td>
-              <td>Handling sensitive records</td>
-              <td>Assessing access risks</td>
-              <td>A risk register</td>
+              <td>Help teams protect sensitive information.</td>
+              <td>Risk register</td>
             </tr>
             <tr>
               <td>
                 <Link to="/paths/digital-marketing">Digital marketing ↗</Link>
               </td>
-              <td>Retail</td>
-              <td>Understanding buying habits</td>
-              <td>Campaign measurement</td>
-              <td>A newsletter experiment</td>
+              <td>Find the audience for a useful idea.</td>
+              <td>Campaign brief</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <Link to="/discovery">Help me choose →</Link>
+      <Link className="primary mt-4" to="/discovery">
+        Help me choose
+      </Link>
     </section>
   );
 }

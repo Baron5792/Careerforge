@@ -1,5 +1,3 @@
-import { Tabs, Tab } from "react-bootstrap";
-import { site } from "../../config/environment";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 export default function Overview() {
@@ -16,101 +14,57 @@ export default function Overview() {
         <Link to="/dashboard/projects">Projects</Link>
         <Link to="/resources">Learning hub</Link>
       </nav>
-      <div className="card-x preview">
+      <div className="card-x progress-board">
         <div className="between">
-          <div className="brand">
-            <img width="32" src="/mark.svg" alt="" />
-            {site.name}
-          </div>
-          <span className="badge-x success">Sample plan</span>
+          <b>Data analytics · Week 4</b>
+          <span className="badge-x">Example</span>
         </div>
-        <Tabs defaultActiveKey="week" aria-label="Plan preview">
-          <Tab eventKey="week" title="This week">
-            <div className="metrics">
+        <div className="grid">
+          <div>
+            <small>Career readiness</small>
+            <div className="dial">68%</div>
+          </div>
+          <div>
+            <small>Weekly activity · 6 / 10 hrs</small>
+            <div className="chart">
               <div>
-                <small>Career readiness</small>
-                <div className="dial">68%</div>
+                <i style={{ height: "45%" }} />M
               </div>
               <div>
-                <small>Study time · 6 of 10 hours</small>
-                <div className="chart">
-                  <div>
-                    <i style={{ height: "40%" }} />M
-                  </div>
-                  <div>
-                    <i style={{ height: "75%" }} />T
-                  </div>
-                  <div>
-                    <i style={{ height: "25%" }} />W
-                  </div>
-                  <div>
-                    <i style={{ height: "90%" }} />T
-                  </div>
-                  <div>
-                    <i style={{ height: "65%" }} />F
-                  </div>
-                  <div>
-                    <i style={{ height: "5%" }} />S
-                  </div>
-                  <div>
-                    <i style={{ height: "5%" }} />S
-                  </div>
-                </div>
+                <i style={{ height: "30%" }} />T
               </div>
               <div>
-                <small>Next exercise · 45 min</small>
-                <h3>Clean a sales dataset</h3>
-                <p>Check missing dates and duplicate orders.</p>
-                <Link to="/dashboard/projects">View brief ↗</Link>
+                <i style={{ height: "80%" }} />W
+              </div>
+              <div>
+                <i style={{ height: "55%" }} />T
+              </div>
+              <div>
+                <i style={{ height: "42%" }} />F
+              </div>
+              <div>
+                <i style={{ height: "6%" }} />S
+              </div>
+              <div>
+                <i style={{ height: "6%" }} />S
               </div>
             </div>
-          </Tab>
-          <Tab eventKey="skills" title="Skills">
-            <div className="metrics">
-              <div>
-                <small>Spreadsheets</small>
-                <h2>85%</h2>
-                <div className="bar">
-                  <div style={{ width: "85%" }} />
-                </div>
-              </div>
-              <div>
-                <small>Data cleaning</small>
-                <h2>55%</h2>
-                <div className="bar">
-                  <div style={{ width: "55%" }} />
-                </div>
-              </div>
-              <div>
-                <small>Data visualisation</small>
-                <h2>30%</h2>
-                <div className="bar">
-                  <div style={{ width: "30%" }} />
-                </div>
-              </div>
-            </div>
-          </Tab>
-          <Tab eventKey="milestones" title="Milestones">
-            <div className="metrics">
-              <div>
-                01 · Complete<h3>Spreadsheet basics</h3>Built a pivot table
-              </div>
-              <div>
-                02 · In progress<h3>Data quality</h3>Review a sales export
-              </div>
-              <div>
-                03 · Next<h3>Reporting</h3>Visualise the results
-              </div>
-            </div>
-          </Tab>
-        </Tabs>
+          </div>
+          <div>
+            <small>Next exercise · 45 mins</small>
+            <h3>Clean a sales dataset</h3>
+            <p>Check for missing dates and duplicate orders.</p>
+            <Link to="/dashboard/projects">View brief ↗</Link>
+          </div>
+        </div>
       </div>
       <article className="card-x line">
-        <h3>Up next · 45 minutes</h3>
+        <h3>8 of 15 skills practised</h3>
         <p>
-          Review the sales dataset for missing dates and document your cleaning
-          decisions.
+          You have covered the spreadsheet basics. Check how confidently you can
+          summarise sales by region before moving on.
         </p>
+        <Link to="/dashboard/assessment">Review your skills →</Link>
       </article>
       <article className="card-x line">
         <h3>Milestone earned</h3>
@@ -119,7 +73,7 @@ export default function Overview() {
           table.
         </p>
       </article>
-      <Link className="primary" to="/dashboard/projects">
+      <Link className="btn btn-x primary" to="/dashboard/projects">
         See project brief ↗
       </Link>
     </section>

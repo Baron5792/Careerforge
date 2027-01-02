@@ -43,7 +43,7 @@ export default function Roadmap() {
           a walkthrough.
         </p>
       </article>
-      <Link className="primary" to="/resources/portfolio">
+      <Link className="btn btn-x primary" to="/resources/portfolio">
         Write a case study ↗
       </Link>
     </section>

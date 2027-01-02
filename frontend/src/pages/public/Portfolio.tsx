@@ -37,7 +37,7 @@ export default function Portfolio() {
               work clearly and remove private information.
             </p>
           </article>
-          <Link className="primary" to="/resources">
+          <Link className="btn btn-x primary" to="/resources">
             All guides ↗
           </Link>
         </div>

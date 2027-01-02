@@ -29,7 +29,7 @@ export default function Company() {
             not place candidates, award professional licences or guarantee
             employment.
           </p>
-          <Link className="primary" to="/paths">
+          <Link className="btn btn-x primary" to="/paths">
             Try a path ↗
           </Link>
         </div>

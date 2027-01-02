@@ -38,7 +38,7 @@ export default function Skills() {
               a result you can verify.
             </p>
           </article>
-          <Link className="primary" to="/resources">
+          <Link className="btn btn-x primary" to="/resources">
             All guides ↗
           </Link>
         </div>

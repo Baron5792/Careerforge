@@ -1,3 +1,4 @@
+import { ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 export default function Assessment() {
@@ -22,38 +23,58 @@ export default function Assessment() {
       <form className="card-x sheet" method="dialog" noValidate>
         <label className="field">
           Clean duplicate rows
-          <select className="input-x" name="skill0">
-            <option>New to this</option>
-            <option>With guidance</option>
-            <option>Independently</option>
-          </select>
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <ListChecks size={18} />
+            </span>
+            <select className="form-select" name="skill0">
+              <option>New to this</option>
+              <option>With guidance</option>
+              <option>Independently</option>
+            </select>
+          </span>
         </label>
         <label className="field">
           Summarise sales by region
-          <select className="input-x" name="skill1">
-            <option>New to this</option>
-            <option>With guidance</option>
-            <option>Independently</option>
-          </select>
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <ListChecks size={18} />
+            </span>
+            <select className="form-select" name="skill1">
+              <option>New to this</option>
+              <option>With guidance</option>
+              <option>Independently</option>
+            </select>
+          </span>
         </label>
         <label className="field">
           Join two tables
-          <select className="input-x" name="skill2">
-            <option>New to this</option>
-            <option>With guidance</option>
-            <option>Independently</option>
-          </select>
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <ListChecks size={18} />
+            </span>
+            <select className="form-select" name="skill2">
+              <option>New to this</option>
+              <option>With guidance</option>
+              <option>Independently</option>
+            </select>
+          </span>
         </label>
         <label className="field">
           Explain a chart to a manager
-          <select className="input-x" name="skill3">
-            <option>New to this</option>
-            <option>With guidance</option>
-            <option>Independently</option>
-          </select>
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <ListChecks size={18} />
+            </span>
+            <select className="form-select" name="skill3">
+              <option>New to this</option>
+              <option>With guidance</option>
+              <option>Independently</option>
+            </select>
+          </span>
         </label>
       </form>
-      <Link className="primary" to="/dashboard/roadmap">
+      <Link className="btn btn-x primary" to="/dashboard/roadmap">
         See sample plan ↗
       </Link>
     </section>

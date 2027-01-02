@@ -35,7 +35,7 @@ export default function Management() {
               respond if the venue cancelled a week before launch.
             </p>
           </article>
-          <Link className="primary" to="/onboarding/goals">
+          <Link className="btn btn-x primary" to="/onboarding/goals">
             Set a career goal ↗
           </Link>
         </div>

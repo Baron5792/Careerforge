@@ -11,7 +11,7 @@ export const ErrorPage = () => {
       <img className="status-mark" src="/mark.svg" width="52" alt="" />
       <h1>{"Something went wrong"}</h1>
       <p>{"We couldn’t load this page. Try again or return home."}</p>
-      <Link className="btn primary" to="/onboarding/personal">
+      <Link className="btn btn-x primary" to="/onboarding/personal">
         Start onboarding
       </Link>
       <p className="mt-3">

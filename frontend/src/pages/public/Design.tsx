@@ -37,7 +37,7 @@ export default function Design() {
               a design decision and a revision based on feedback.
             </p>
           </article>
-          <Link className="primary" to="/onboarding/goals">
+          <Link className="btn btn-x primary" to="/onboarding/goals">
             Set a career goal ↗
           </Link>
         </div>

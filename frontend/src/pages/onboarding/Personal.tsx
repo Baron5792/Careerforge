@@ -1,3 +1,4 @@
+import { UserRound, Mail, Globe, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 export default function Personal() {
@@ -10,28 +11,68 @@ export default function Personal() {
       <form noValidate method="dialog" className="card-x sheet formgrid">
         <label>
           First name
-          <input className="input-x" name="first_name" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <UserRound size={18} />
+            </span>
+            <input className="form-control" name="first_name" type="text" />
+          </span>
         </label>
         <label>
           Last name
-          <input className="input-x" name="last_name" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <UserRound size={18} />
+            </span>
+            <input className="form-control" name="last_name" type="text" />
+          </span>
         </label>
         <label>
           Email address
-          <input className="input-x" name="email_address" type="email" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <Mail size={18} />
+            </span>
+            <input
+              className="form-control"
+              placeholder="you@example.com"
+              name="email_address"
+              type="email"
+            />
+          </span>
         </label>
         <label>
           Country of residence
-          <input className="input-x" name="country_of_residence" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <Globe size={18} />
+            </span>
+            <input
+              className="form-control"
+              placeholder="Country"
+              name="country_of_residence"
+              type="text"
+            />
+          </span>
         </label>
         <label>
           Phone (optional)
-          <input className="input-x" name="phone_optional_" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <Phone size={18} />
+            </span>
+            <input
+              className="form-control"
+              placeholder="+44 7700 900123"
+              name="phone_optional_"
+              type="text"
+            />
+          </span>
         </label>
         <label>
           Profile photo (optional)
           <input
-            className="input-x"
+            className="form-control"
             name="profile_photo_optional_"
             type="file"
           />
@@ -39,7 +80,7 @@ export default function Personal() {
       </form>
       <div className="actions">
         <Link to="/auth/register">← Back</Link>
-        <Link className="primary" to="/onboarding/background">
+        <Link className="btn btn-x primary" to="/onboarding/background">
           Continue ↗
         </Link>
       </div>

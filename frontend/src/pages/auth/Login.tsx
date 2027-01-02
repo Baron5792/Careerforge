@@ -1,63 +1,18 @@
+import { Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 import { GoogleButton } from "../../components/GoogleButton";
 import { site } from "../../config/environment";
 import { usePageMeta } from "../../components/usePageMeta";
-import { Photo } from "../../components/Photo";
 import { KeyRound } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { toast } from "sonner";
-import { PostService } from "../../services/PostService";
+import { Link } from "react-router-dom";
 
 export const Login = () => {
   usePageMeta("Sign in", "Enter your email and password to continue.");
-  const navigate = useNavigate();
-
-  const [input, setInput] = useState({
-    email: '',
-    password: ''
-  });
-
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setInput(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  const [loading, setLoading] = useState(false);
-  const toasterId = toast.loading('Processing...', { id: 'loading' });
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!input.email || !input.password) {
-      toast.error("All fields are required to proceed.", { id: toasterId });
-      return;
-    }
-
-    try {
-      setLoading(true);
-      const request = await PostService(input, 'auth', 'login');
-      if (!request.success) {
-        toast.error(request.message || "Something went wrong", { id: toasterId });
-        return;
-      }
-
-      navigate('/user/dashboard');
-    }
-
-    catch (e) {
-      toast.error("Something went wrong. Please try again later.", { id: toasterId });
-    }
-
-    finally {
-      setLoading(false);
-    }
-  }
-
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="container-x auth-pair">
       <aside>
-        <Photo className="auth-shot" number={8} />
+        <img className="auth-shot" src="/ascent.png" alt="" />
         <div className="eyebrow">Welcome back</div>
         <h2>Pick up your preparation.</h2>
         <p>
@@ -71,41 +26,62 @@ export const Login = () => {
       </aside>
       <section className="authzone">
         <div className="card-x sheet">
-          <span className="icon-tile authicon">
+          <span className="icon-tile">
             <KeyRound />
           </span>
           <h1>Sign in</h1>
           <p>Enter your email and password to continue.</p>
-          <form onSubmit={handleSubmit}>
+          <form method="dialog" noValidate>
             <div className="field">
               <label htmlFor="email">Email address</label>
               <div className="position-relative">
-                <input
-                  className="input-x"
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={input.email}
-                  onChange={handleInput}
-                />
+                <span className="input-group input-x">
+                  <span className="input-group-text" aria-hidden="true">
+                    <Mail size={18} />
+                  </span>
+                  <input
+                    className="form-control"
+                    placeholder="you@example.com"
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                  />
+                </span>
               </div>
             </div>
             <div className="field">
               <label htmlFor="password">Password</label>
               <div className="position-relative">
-                <input
-                  className="input-x"
-                  id="password"
-                  name="password"
-                  type="password"
-                  value={input.password}
-                  onChange={handleInput}
-                />
+                <span className="input-group input-x">
+                  <span className="input-group-text" aria-hidden="true">
+                    <LockKeyhole size={18} />
+                  </span>
+                  <input
+                    className="form-control"
+                    placeholder="Enter your password"
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    className="reveal"
+                    type="button"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    aria-controls="password"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                  >
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  </button>
+                </span>
               </div>
             </div>
             <Link to="/auth/forgot-password">Forgot password?</Link>
-            <button type="button" disabled={loading} className="btn primary w-100 mt-3">
-              { loading ? 'Logging in' : 'Sign in' }
+            <button type="button" className="btn btn-x primary w-100 mt-3">
+              Sign in
             </button>
           </form>
           <GoogleButton />

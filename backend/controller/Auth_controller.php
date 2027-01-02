@@ -83,7 +83,7 @@
                 $result = $verify->get_result();
 
                 if ($result->num_rows === 0) {
-                    ApiResponse::respond(false, "Invlid email address or password.", 404);
+                    ApiResponse::respond(false, "Invalid email address or password.", 404);
                 }
 
                 $usersInfo = $result->fetch_assoc();

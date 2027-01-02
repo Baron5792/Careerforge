@@ -7,7 +7,7 @@ export function RouteLoader() {
         <img src="/mark.svg" width="52" height="52" alt="" />
       </div>
       <strong>{site.name}</strong>
-      <span className="visually-hidden">Preparing page</span>
+      <span>Loading page…</span>
     </div>
   );
 }

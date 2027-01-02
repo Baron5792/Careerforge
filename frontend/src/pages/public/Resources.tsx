@@ -13,7 +13,7 @@ export default function Resources() {
       <p className="intro">
         Practical exercises for telling your story and documenting your skills.
       </p>
-      <div className="grid">
+      <div className="grid row-gap-4">
         <Link className="card-x hoverable" to="/resources/transferable-skills">
           <Photo number={6} />
           <h3>Find transferable skills ↗</h3>
@@ -32,20 +32,15 @@ export default function Resources() {
           <h3>Tell your transition story ↗</h3>
           <p>Connect a previous responsibility to your new direction.</p>
         </Link>
+        <Link className="card-x hoverable" to="/resources/study-plan">
+          <Photo number={2} />
+          <h3>A five-hour study week ↗</h3>
+          <p>Fit practice around a busy week.</p>
+        </Link>
         <Link className="card-x hoverable" to="/resources/career-change-cv">
           <Photo number={4} />
-          <h3>Write a career change CV ↗</h3>
-          <p>Put your most relevant work where a reader will see it first.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/resources/learning-plan">
-          <Photo number={8} />
-          <h3>A five-hour study week ↗</h3>
-          <p>Make room for steady practice alongside a busy schedule.</p>
-        </Link>
-        <Link className="card-x hoverable" to="/resources/certifications">
-          <Photo number={3} />
-          <h3>Choosing a certificate ↗</h3>
-          <p>Check what a credential demonstrates before paying for it.</p>
+          <h3>Your career change CV ↗</h3>
+          <p>Choose examples that show you can do the work.</p>
         </Link>
       </div>
     </section>

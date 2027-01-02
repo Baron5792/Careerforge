@@ -1,19 +1,11 @@
-import {site} from "../../config/environment";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
+import { site } from "../../config/environment";
 export default function Faq() {
-  usePageMeta(
-    "Common questions",
-    "Choosing a path, fitting learning into your week and understanding the preview.",
-  );
+  usePageMeta("FAQ", "Answers to questions about changing careers.");
   return (
-    <section className="container-x band">
-      <div className="eyebrow">Career discovery</div>
+    <section className="reading">
       <h1>Common questions</h1>
-      <p className="intro">
-        Choosing a path, fitting learning into your week and understanding the
-        preview.
-      </p>
       <details>
         <summary>Can I apply for jobs here?</summary>
         <p>
@@ -36,19 +28,12 @@ export default function Faq() {
         </p>
       </details>
       <details>
-        <summary>How much time should I set aside?</summary>
+        <summary>What if I only have a few hours a week?</summary>
         <p>
-          Start with two short sessions and one longer project block each week.
-          Adjust after a trial week.
+          Break a project into short exercises. Use one longer block to put them
+          together.
         </p>
-        <Link to="/resources/learning-plan">See a sample week →</Link>
-      </details>
-      <details>
-        <summary>Is the readiness score a qualification?</summary>
-        <p>
-          No. The dashboard shows sample progress. It does not certify
-          professional competence.
-        </p>
+        <Link to="/resources/study-plan">See a sample week →</Link>
       </details>
       <Link className="primary mt-4" to="/support">
         Contact support

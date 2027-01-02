@@ -12,7 +12,7 @@ export const NotFound = () => {
       <img className="status-mark" src="/mark.svg" width="52" alt="" />
       <h1>{"Page not found"}</h1>
       <p>{"This link may have changed or the page may have moved."}</p>
-      <Link className="btn primary" to="/onboarding/personal">
+      <Link className="btn btn-x primary" to="/onboarding/personal">
         Start onboarding
       </Link>
       <p className="mt-3">

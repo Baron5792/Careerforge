@@ -38,7 +38,7 @@ export default function Interview() {
               with a specific example.
             </p>
           </article>
-          <Link className="primary" to="/resources">
+          <Link className="btn btn-x primary" to="/resources">
             All guides ↗
           </Link>
         </div>

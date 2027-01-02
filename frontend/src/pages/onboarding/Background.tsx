@@ -1,3 +1,10 @@
+import {
+  BriefcaseBusiness,
+  Building2,
+  GraduationCap,
+  CalendarDays,
+  Layers,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 export default function Background() {
@@ -15,43 +22,86 @@ export default function Background() {
       <form noValidate method="dialog" className="card-x sheet formgrid">
         <label>
           Employment status
-          <select className="input-x" name="employment_status">
-            <option value="">Select an option</option>
-            <option>Employed</option>
-            <option>Self-employed</option>
-            <option>Student</option>
-            <option>Recent graduate</option>
-            <option>Unemployed</option>
-          </select>
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <BriefcaseBusiness size={18} />
+            </span>
+            <select className="form-select" name="employment_status">
+              <option value="">Select an option</option>
+              <option>Employed</option>
+              <option>Self-employed</option>
+              <option>Student</option>
+              <option>Recent graduate</option>
+              <option>Unemployed</option>
+            </select>
+          </span>
         </label>
         <label>
           Current occupation
-          <input className="input-x" name="current_occupation" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <BriefcaseBusiness size={18} />
+            </span>
+            <input
+              className="form-control"
+              name="current_occupation"
+              type="text"
+            />
+          </span>
         </label>
         <label>
           Industry
-          <input className="input-x" name="industry" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <Building2 size={18} />
+            </span>
+            <input className="form-control" name="industry" type="text" />
+          </span>
         </label>
         <label>
           Education
-          <input className="input-x" name="education" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <GraduationCap size={18} />
+            </span>
+            <input className="form-control" name="education" type="text" />
+          </span>
         </label>
         <label>
           Years of experience
-          <input className="input-x" name="years_of_experience" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <CalendarDays size={18} />
+            </span>
+            <input
+              className="form-control"
+              name="years_of_experience"
+              type="text"
+            />
+          </span>
         </label>
         <label>
           Existing skills
-          <input className="input-x" name="existing_skills" type="text" />
+          <span className="input-group input-x">
+            <span className="input-group-text" aria-hidden="true">
+              <Layers size={18} />
+            </span>
+            <input
+              className="form-control"
+              placeholder="e.g. planning, research"
+              name="existing_skills"
+              type="text"
+            />
+          </span>
         </label>
         <label>
           CV (optional)
-          <input className="input-x" name="cv_optional_" type="file" />
+          <input className="form-control" name="cv_optional_" type="file" />
         </label>
       </form>
       <div className="actions">
         <Link to="/onboarding/personal">← Back</Link>
-        <Link className="primary" to="/onboarding/goals">
+        <Link className="btn btn-x primary" to="/onboarding/goals">
           Continue ↗
         </Link>
       </div>

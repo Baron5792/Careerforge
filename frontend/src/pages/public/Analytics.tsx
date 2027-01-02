@@ -32,7 +32,7 @@ export default function Analytics() {
               recommendation. Include one caveat about missing data.
             </p>
           </article>
-          <Link className="primary" to="/onboarding/goals">
+          <Link className="btn btn-x primary" to="/onboarding/goals">
             Set a career goal ↗
           </Link>
         </div>

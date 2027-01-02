@@ -41,7 +41,7 @@ export default function Projects() {
           next step.
         </p>
       </article>
-      <Link className="primary" to="/resources/portfolio">
+      <Link className="btn btn-x primary" to="/resources/portfolio">
         Document your process ↗
       </Link>
     </section>

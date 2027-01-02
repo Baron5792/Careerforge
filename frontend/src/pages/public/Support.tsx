@@ -1,3 +1,4 @@
+import { UserRound, Mail, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../components/usePageMeta";
 import { site } from "../../config/environment";
@@ -29,7 +30,7 @@ export default function Support() {
               Progress is illustrative in this version.
             </p>
           </article>
-          <Link className="primary" to="/auth/forgot-password">
+          <Link className="btn btn-x primary" to="/auth/forgot-password">
             Reset password ↗
           </Link>
           <p>Contact {site.support}</p>
@@ -37,22 +38,43 @@ export default function Support() {
         <form method="dialog" noValidate>
           <label className="field">
             Your name
-            <input className="input-x" name="name" autoComplete="name" />
+            <span className="input-group input-x">
+              <span className="input-group-text" aria-hidden="true">
+                <UserRound size={18} />
+              </span>
+              <input
+                className="form-control"
+                placeholder="Jordan Ellis"
+                name="name"
+                autoComplete="name"
+              />
+            </span>
           </label>
           <label className="field">
             Your email
-            <input
-              className="input-x"
-              name="email"
-              type="email"
-              autoComplete="email"
-            />
+            <span className="input-group input-x">
+              <span className="input-group-text" aria-hidden="true">
+                <Mail size={18} />
+              </span>
+              <input
+                className="form-control"
+                placeholder="you@example.com"
+                name="email"
+                type="email"
+                autoComplete="email"
+              />
+            </span>
           </label>
           <label className="field">
             How can we help?
-            <textarea className="input-x" name="message" rows={5} />
+            <span className="input-group input-x">
+              <span className="input-group-text" aria-hidden="true">
+                <MessageSquare size={18} />
+              </span>
+              <textarea className="form-control" name="message" rows={5} />
+            </span>
           </label>
-          <button type="button" className="btn primary">
+          <button type="button" className="btn btn-x primary">
             Send message
           </button>
         </form>
