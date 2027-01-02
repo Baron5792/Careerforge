@@ -1,6 +1,7 @@
 node_modules
 dist
 .env.local
+.env
 .env.*.local
 .env.*
 .env.development
